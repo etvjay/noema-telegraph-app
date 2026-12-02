@@ -109,7 +109,13 @@ export function defaultMandate(): Mandate {
     principal: "noema-resolution-desk",
     objective:
       "Resolve an RWA Economic Object and decide whether it can be relied on, with sourced holder and supply evidence",
-    allowedAssetClasses: ["OTHER", "TOKENIZED_TREASURY", "STABLECOIN", "TOKENIZED_BOND", "FUND_SHARE"],
+    allowedAssetClasses: ["OTHER", "TOKENIZED_TREASURY", "STABLECOIN", "TOKENIZED_BOND", "FUND_SHARE",
+      // Added 2026-12-02 (Task 3): the registry now holds tokenized
+      // equities (NVDAON/NVDAX). This is a policy-scope update — the desk
+      // resolves these classes now — not a weakening: the required claims
+      // and evidence are unchanged, and a PARTIALLY_RESOLVED object still
+      // yields CONDITIONAL via the policy engine's object-state rule.
+      "TOKENIZED_EQUITY", "TOKENIZED_STOCK", "STRUCTURED_NOTE"],
     prohibitedAssetClasses: [],
     jurisdictions: [],
     requiredClaims: [

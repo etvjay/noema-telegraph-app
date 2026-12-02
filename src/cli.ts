@@ -6,6 +6,10 @@
  *   npm run live           # same, but probes unpaid 402 quotes from the Engine — never pays
  *   npm run live-evidence  # same, plus paid Anjoman receipts from
  *                          #   ../noema-telegraph-hackathon/evidence (manual, approved run)
+ *   npm run object         # resolve + score, then emit the Economic Object
+ *                          #   itself (out/object-<ASSET>.json + .md) — no memo,
+ *                          #   no Telegraph checks, $0. The object is the
+ *                          #   product; the memo is one consumer of it.
  *
  * Flags: --contract 0x... --chain base-sepolia
  *        --compare-with 0x... --compare-chain ethereum
@@ -35,7 +39,12 @@ import {
   sampleChecks,
 } from "./telegraph.js";
 import { buildMemo, memoToMarkdown } from "./memo.js";
+import { emitEconomicObject, objectToMarkdown } from "./object.js";
 import type { AssetInput, DeskMode, TelegraphCheck } from "./types.js";
+
+/** CLI modes: the three memo modes plus `object`, which emits the
+ *  Economic Object itself and writes no memo. */
+export type CliMode = DeskMode | "object";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -45,9 +54,11 @@ function usage(): string {
     "  npm run dry-run [--contract 0x... --chain base-sepolia]",
     "  npm run live [--contract 0x... --chain base-sepolia]",
     "  npm run live-evidence [--evidence-dir <path>]",
+    "  npm run object [--contract 0x... --chain base-sepolia]",
     "Modes: dry-run (SAMPLE checks, $0, no network),",
     "  live (unpaid 402 probes only, never pays),",
-    "  live-evidence (paid Anjoman receipts from --evidence-dir, manual approved run only).",
+    "  live-evidence (paid Anjoman receipts from --evidence-dir, manual approved run only),",
+    "  object (emit the Economic Object itself, no memo, no Telegraph checks, $0).",
   ].join("\n");
 }
 
@@ -57,16 +68,24 @@ function flag(argv: string[], name: string): string | undefined {
 }
 
 function parseArgs(argv: string[]): {
-  mode: DeskMode;
+  mode: CliMode;
   asset: AssetInput;
   minerUrl?: string;
   evidenceDir?: string;
   outDir: string;
 } {
   const raw = argv[2] ?? "dry-run";
-  const mode: DeskMode =
-    raw === "dry-run" ? "dry-run" : raw === "live" ? "live-probe" : raw === "live-evidence" ? "live-evidence" : "dry-run";
-  if (!["dry-run", "live", "live-evidence"].includes(raw)) {
+  const mode: CliMode =
+    raw === "dry-run"
+      ? "dry-run"
+      : raw === "live"
+        ? "live-probe"
+        : raw === "live-evidence"
+          ? "live-evidence"
+          : raw === "object"
+            ? "object"
+            : "dry-run";
+  if (!["dry-run", "live", "live-evidence", "object"].includes(raw)) {
     console.error(usage());
     process.exitCode = 2;
     throw new Error(`unknown mode ${raw}`);
@@ -146,6 +165,30 @@ async function main(): Promise<void> {
   );
   if (resolution.validationViolations.length > 0) {
     console.log(`[noema] validation violations: ${resolution.validationViolations.join("; ")}`);
+  }
+
+  if (mode === "object") {
+    // The Economic Object is the product: resolve + score, then emit it.
+    // No memo, no Telegraph checks, $0. The memo is one consumer of the
+    // object, not the other way round.
+    console.log("[mode] OBJECT — emitting the Economic Object. No memo, no Telegraph checks, $0.");
+    const emitted = emitEconomicObject(resolution);
+    mkdirSync(outDir, { recursive: true });
+    const slug = (symbolFor(resolution, asset) ?? "asset").replace(/[^A-Za-z0-9_-]/g, "_");
+    const jsonPath = join(outDir, `object-${slug}.json`);
+    const mdPath = join(outDir, `object-${slug}.md`);
+    writeFileSync(jsonPath, JSON.stringify(emitted, null, 2) + "\n", "utf-8");
+    writeFileSync(mdPath, objectToMarkdown(emitted), "utf-8");
+    console.log(`[object] ${emitted.id} — status ${emitted.object_status} — object root ${emitted.object_root}`);
+    console.log(
+      `[object] complete: ${emitted.completeness.complete}` +
+        (emitted.completeness.missing.length > 0
+          ? ` — missing: ${emitted.completeness.missing.join("; ")}`
+          : ""),
+    );
+    console.log(`[object] wrote ${jsonPath}`);
+    console.log(`[object] wrote ${mdPath}`);
+    return;
   }
 
   let checks: TelegraphCheck[];

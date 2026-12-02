@@ -24,6 +24,7 @@ import {
   scoreResolution,
 } from "../src/resolution.js";
 import { buildMemo } from "../src/memo.js";
+import { emitEconomicObject } from "../src/object.js";
 import {
   checkFromAnjomanFile,
   loadLiveEvidence,
@@ -271,6 +272,49 @@ test("Anjoman file mapping: sanctions match is a BLOCK, not a pass", () => {
   const checks = dryRunChecks();
   checks[2] = check;
   assert.equal(memoFor(resolution, checks, "live-evidence").verdict, "BLOCK");
+});
+
+test("emits the Economic Object with all dimensions and honest incompleteness", () => {
+  const registry = loadMinerRegistry(findFixturesPath());
+  const resolution = resolveInProcess(registry, USDC);
+  const emitted = emitEconomicObject(resolution);
+  assert.equal(
+    emitted.object_root,
+    "0xfc470932072c5302836f6032dd76715355e2c75d2b1fa90b59a9366c858cbf78",
+  );
+  assert.deepEqual(
+    emitted.dimensions.map((d) => d.name),
+    ["identity", "representation", "rights-obligations", "evidence-time"],
+  );
+  assert.equal(emitted.completeness.complete, false);
+  // Honest incompleteness: the USDC object carries NO redemption claim.
+  // The redemption right exists (right:asset:usdc:base-sepolia:redemption)
+  // with claimRefs: [] and terms.evaluated: false — "Redemption terms NOT
+  // evaluated in this build". The plan (§1.3) described this as a
+  // SOURCED-not-VERIFIED redemption claim; the fixture has no such claim
+  // at all, so completeness records it as absent, not as SOURCED. The
+  // object status is likewise RESOLVED (deriveStatus: no UNKNOWN/INFERRED
+  // claim), not PARTIALLY_RESOLVED as §1.3 stated.
+  assert.equal(emitted.object_status, "RESOLVED");
+  assert.ok(
+    emitted.completeness.missing.some((m) => m.includes("redemption")),
+    `missing should name the redemption claim, got: ${JSON.stringify(emitted.completeness.missing)}`,
+  );
+  // Review-focus pin (failure mode 2 — a stale snapshot presented as
+  // current): every representation fact carries observed_at and a
+  // snapshot/live label.
+  const representation = emitted.dimensions.find((d) => d.name === "representation");
+  assert.ok(representation, "representation dimension present");
+  assert.ok(representation.claims.length > 0, "representation has facts");
+  for (const fact of representation.claims) {
+    assert.equal(typeof fact.observed_at, "number", `${fact.property} carries observed_at`);
+    assert.ok(
+      fact.label === "snapshot" || fact.label === "live",
+      `${fact.property} carries a snapshot/live label, got ${fact.label}`,
+    );
+  }
+  // The USDC representation facts are labelled snapshots, not live reads.
+  assert.ok(representation.claims.every((f) => f.label === "snapshot"));
 });
 
 test("samples can never ALLOW, even when the evaluator decision is ALLOW", () => {

@@ -1,11 +1,16 @@
 # Noema Resolution Desk — Telegraph Hackathon Season II, Apps & Agents
 
 **Track:** Apps & Agents · **Mission:** 01 Exchange
-**What it is:** an agent/app that resolves an asset into a Noema Economic
-Object with the local Noema miner, scores that resolution with the local
-Noema evaluator, and combines resolution + evaluator score + live
-Telegraph intelligence into a signed decision memo: **ALLOW / BLOCK /
-REVIEW** (REVIEW is the desk's display name for Noema **CONDITIONAL**).
+
+> **The product is the Economic Object. The memo is one consumer of it.**
+> This app resolves an asset into a Noema Economic Object — multidimensional,
+> evidence-bounded information about the asset that anyone can use — and
+> emits that object itself as the primary deliverable
+> (`out/object-<ASSET>.json` + `.md`). A decision memo (ALLOW / BLOCK /
+> REVIEW, where REVIEW is the desk's display name for Noema **CONDITIONAL**)
+> is one optional consumer of the object: a mandate verdict derived from
+> it, not the product. The mandate is NOT necessary and is not the point;
+> the deliverable is the Economic Object, complete and checkable.
 
 This is the third track of Noema on Telegraph. Miner and Evaluator are
 DONE and are reused here, not rebuilt. The old listing desk in
@@ -26,10 +31,14 @@ asset (contract + chain)
         + VerificationReceipt + DecisionReceipt (default mandate)
   → [Evaluator, in-process] scoreAnswer() → 0–100, VERIFIED /
         CONDITIONALLY_VERIFIED / UNVERIFIED / FAILED, decision
-  → [Telegraph] SAMPLE checks (dry-run) / unpaid 402 probes (live)
-        / paid Anjoman receipts from --evidence-dir (live-evidence)
-  → [Memo] ALLOW / BLOCK / REVIEW + reason bits + evaluator score
-        + miner id + receipts + total cost line, memo hash
+  → [Object] emitEconomicObject() → the Economic Object itself:
+        object_root, evidence_root, object_status, four dimensions
+        (identity / representation / rights-obligations / evidence-time),
+        completeness (honest incompleteness, never a silent gap)
+        → out/object-<ASSET>.json + .md  ← the primary deliverable
+  → [Memo, one consumer] resolution + evaluator score + live Telegraph
+        intelligence (SAMPLE checks / unpaid 402 probes / paid Anjoman
+        receipts) → ALLOW / BLOCK / REVIEW + reason bits + memo hash
 ```
 
 - **Miner (reused):** `../noema-telegraph-miner-evaluator/miner/` —
@@ -81,8 +90,10 @@ build, 2026-12-01, `~/workspace/noema-telegraph-miner-evaluator/`
 ```bash
 cd ~/workspace/noema-telegraph-app
 npm install
+npm run object    # USDC/base-sepolia — emit the Economic Object itself:
+                  #   out/object-USDC.json + .md (no memo, no Telegraph checks, $0)
 npm run dry-run    # USDC/base-sepolia, in-process miner, SAMPLE checks — memo in out/memo-USDC-dry-run.json
-npm test           # 12 tests, node:test
+npm test           # 13 tests, node:test
 npm run live       # same, but probes unpaid 402 quotes ($0.01/ask) — never pays; memo in out/memo-USDC-live-probe.json
 npm run live-evidence  # dry-run + the 3 paid Anjoman receipts from
                         #   ../noema-telegraph-hackathon/evidence ($0.02 total)
@@ -99,13 +110,27 @@ node dist/noema-telegraph-app/src/cli.js dry-run --contract 0x1B19C19393e2d034D8
 node dist/noema-telegraph-app/src/cli.js dry-run --miner-url http://127.0.0.1:8081
 ```
 
-## Current results (verified 2026-12-01)
+## Current results (verified 2026-12-01, object reframed 2026-12-02)
 
-- `npm test`: **12/12 pass** — dry-run e2e, reproducibility, unknown
+- `npm run object` (USDC): emits the Economic Object, object root
+  `0xfc470932072c5302836f6032dd76715355e2c75d2b1fa90b59a9366c858cbf78`,
+  evidence root
+  `0x274858a49ae00438b2ce169a5530c32e95f0a0aecf41f83977284ac6dcd33269`,
+  status RESOLVED, evaluator 100/VERIFIED/ALLOW — and
+  `completeness.complete === false`, honestly: the rights-obligations
+  dimension has no claims. The redemption right exists with no claim
+  (terms not evaluated in this build), so the object says the redemption
+  claim is absent rather than presenting it as SOURCED or VERIFIED.
+  Every representation fact carries `observed_at` and a `snapshot`
+  label (labelled 2026-12-01 snapshots, not live reads). Written to
+  `out/object-USDC.json` / `.md`.
+- `npm test`: **13/13 pass** — dry-run e2e, reproducibility, unknown
   asset, OUSG-vs-USDY pair, tampered object (E1), tampered payload
   (E2), bad resolution (VERIFIED without evidence), Case C STALE NAV,
   live-evidence folding, sanctions-match BLOCK, samples-never-ALLOW,
-  evaluator corpus control (100/VERIFIED).
+  evaluator corpus control (100/VERIFIED), Economic Object emission
+  (all four dimensions, honest incompleteness, snapshot-labelled
+  representation facts).
 - `npm run dry-run` (USDC): evaluator **100/100, VERIFIED, decision
   ALLOW** — the miner E7 lineage defect is fixed (see below). Memo
   **REVIEW** (= CONDITIONAL, $0.00): dry-run Telegraph checks are
@@ -169,6 +194,11 @@ missing), which the fix does not change.
 
 ## Memo rules (fail-closed)
 
+The memo is one consumer of the Economic Object: it combines the
+object with an evaluator score and Telegraph intelligence into a
+verdict. It never changes the object, and no memo verdict is ever
+presented as the object itself.
+
 - BLOCK on: unknown asset, object validation violations, object state
   STALE / REVOKED / CONFLICTING / INSUFFICIENT_EVIDENCE, evaluator
   FAILED or decision BLOCK, sanctions match, missing holder count or
@@ -206,14 +236,20 @@ missing), which the fix does not change.
 src/
   resolution.ts  Miner resolve (in-process / HTTP) + evaluator scoring
                  + SourceSnapshot construction + default mandate
+  object.ts      emitEconomicObject(): the Economic Object as the primary
+                 output — dimensions, completeness, human-readable .md.
+                 Reuses roots/status from the miner/evaluator; no
+                 re-hashing, no re-derivation, no memo on this path.
   telegraph.ts   SAMPLE checks / live 402 probe / Anjoman evidence loader
   memo.ts        Fail-closed decision memo (ALLOW/BLOCK/REVIEW) + memo hash
-  cli.ts         dry-run / live / live-evidence CLI
+                 — one consumer of the Economic Object, not the product
+  cli.ts         dry-run / live / live-evidence / object CLI
   types.ts       Desk-only types (memo, checks, modes)
 samples/         Fresh SAMPLE Telegraph responses (labelled, never real)
-tests/           12 node:test tests
-out/             Generated memos (gitignored), one file per mode so
-                 runs never overwrite each other:
+tests/           13 node:test tests
+out/             Generated objects and memos (gitignored), one file per
+                 mode so runs never overwrite each other:
+                 object-<SYMBOL>.json/.md,
                  memo-<SYMBOL>-dry-run.json/.md,
                  memo-<SYMBOL>-live-probe.json/.md,
                  memo-<SYMBOL>-live-evidence.json/.md
