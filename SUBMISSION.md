@@ -191,10 +191,10 @@ each workspace's PUSH-READY.md.
 
 - [ ] **Demo video:** record the 2–5 min video from the script in
   `DEMO.md`; paste the link in "Demo" above.
-- [ ] **GitHub repo link + reviewer-access link:** push
-  `~/workspace/noema-telegraph-app/` (and the miner/evaluator repos
-  it reuses) to GitHub; paste the reviewer-access link in "Project
-  details" above. The repos are local only today — no remote exists.
+- [ ] **GitHub repo link + reviewer-access link:** both repos are
+  live since 2026-12-02 (https://github.com/etvjay/noema-telegraph-app
+  and https://github.com/etvjay/noema-telegraph-miner-evaluator);
+  paste the reviewer-access link in "Project details" above.
 - [ ] **Bounties repo starred:** confirm the GitHub username that
   starred https://github.com/telegraphprotocol/bounties and fill it
   in under "Project details".
@@ -221,7 +221,9 @@ each workspace's PUSH-READY.md.
 
 ## What is still missing for a real submission
 
-1. Push this repo to GitHub; paste the reviewer-access link above.
+1. ~~Push this repo to GitHub~~ — DONE 2026-12-02
+   (https://github.com/etvjay/noema-telegraph-app); paste the
+   reviewer-access link above.
 2. Confirm the GitHub username that starred
    https://github.com/telegraphprotocol/bounties.
 3. Record the 2–5 min demo video (script in `DEMO.md`); paste the link.

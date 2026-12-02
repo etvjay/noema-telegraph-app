@@ -1,11 +1,10 @@
 # Push-ready — noema-telegraph-app (Noema Resolution Desk)
 
-Status: prepared 2026-12-01 ~22:15 WAT. **NOT pushed.** The GitHub repo
-`etvjay/noema-telegraph-app` does not exist yet — the GitHub connector
-cannot create repositories (POST /user/repos → 403 "Resource not
-accessible by integration", verified twice). Jason must create the repo
-first (Blocker 1 in
-`~/workspace/noema-telegraph-miner-evaluator/BLOCKERS.md`).
+Status: pushed 2026-12-02 to `etvjay/noema-telegraph-app` (main). The
+repo was created by Jason — the GitHub connector cannot create
+repositories (POST /user/repos → 403 "Resource not accessible by
+integration", verified twice). (Blocker 1 in
+`~/workspace/noema-telegraph-miner-evaluator/BLOCKERS.md` is closed.)
 
 ## Manifest (verified)
 

@@ -222,7 +222,8 @@ out/             Generated memos (gitignored), one file per mode so
 ## What is still missing for a real submission
 
 See `SUBMISSION.md` for the full list. In short: a demo video (script
-in `DEMO.md`), a GitHub repo link (repo is local only — no remote yet),
+in `DEMO.md`), a GitHub repo link (live since 2026-12-02:
+https://github.com/etvjay/noema-telegraph-app),
 confirmation that the bounties repo was starred, a real-asset re-run
 with fresh paid asks after the E7 fix, and submission via the official
 H2 website before the deadline.
