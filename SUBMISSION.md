@@ -2,10 +2,10 @@
 
 > **DRAFT — not yet submitted.** Do not submit as-is without the items in
 > "What is still missing".
-> **Deadline:** official Season II close is **1 Dec 2026 23:59 UTC**
-> (00:59 WAT 2 Dec), judging 2–8 Dec. A Dec 3 extension is NOT confirmed
-> on the official timeline page (last checked 2026-12-01 15:56 UTC);
-> Jason says the competition closes 3 Dec and to work to that date.
+> **Deadline:** Season II closes **3 Dec 2026** per Jason's confirmation
+> (2026-12-02). The official timeline page still said **1 Dec 2026
+> 23:59 UTC** at last check (2026-12-02 04:49 UTC) — treat the
+> submission portal as the final check. Judging 2–8 Dec.
 > Apps & Agents prize: **$3,000**; pass mark **≥70/100**, technical
 > **≥24/35**. Star required:
 > https://github.com/telegraphprotocol/bounties.
@@ -213,11 +213,11 @@ each workspace's PUSH-READY.md.
 - [ ] **Submission via the official H2 website:** submit the final
   entry (project details, demo, how-to-run, evidence, summaries)
   through the official Season II submission form, not just GitHub.
-- [ ] **Deadline:** Jason's working target is **3 Dec 2026** — but the
-  official timeline page still says **1 Dec 2026 23:59 UTC** (last
-  checked 2026-12-01 15:56 UTC). Confirm the actual close on the
-  submission portal before spending the bond; treat 1 Dec 23:59 UTC
-  as the deadline until the portal itself says otherwise.
+- [ ] **Deadline:** Season II closes **3 Dec 2026** per Jason's
+  confirmation (2026-12-02). The official timeline page still says
+  **1 Dec 2026 23:59 UTC** (last checked 2026-12-02 04:49 UTC).
+  Confirm the actual close on the submission portal before spending
+  the bond.
 
 ## What is still missing for a real submission
 
@@ -231,5 +231,5 @@ each workspace's PUSH-READY.md.
    would need a miner that actually answers the audit/holders intents
    — not a re-run of the same asks. The current BLOCK memo is honest
    and submittable as a fail-closed demonstration.
-5. Submit via the official H2 website before the deadline (officially
-   1 Dec 23:59 UTC; Jason's working target 3 Dec — see header).
+5. Submit via the official H2 website before the deadline (3 Dec 2026
+   per Jason's confirmation — see header).

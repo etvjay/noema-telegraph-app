@@ -12,12 +12,11 @@ DONE and are reused here, not rebuilt. The old listing desk in
 `~/workspace/noema-telegraph-hackathon/` is PAUSED and must not be
 submitted — see "How this differs from the paused listing desk" below.
 
-> **Deadline — read this first.** The official Season II deadline is
-> **1 Dec 2026 23:59 UTC (00:59 WAT 2 Dec)**, judging 2–8 Dec. A Dec 3
-> extension is NOT confirmed on the official timeline page (last checked
-> 2026-12-01 15:56 UTC) — Jason says the competition closes 3 Dec and to
-> work to that date, but treat 1 Dec 23:59 UTC as the official deadline
-> until the portal itself says otherwise.
+> **Deadline — read this first.** Season II closes **3 Dec 2026**, per
+> Jason's confirmation (2026-12-02). The official timeline page still
+> said **1 Dec 2026 23:59 UTC** at last check (2026-12-02 04:49 UTC),
+> so treat the submission portal as the final check. Judging 2–8 Dec
+> (per the official timeline).
 
 ## How it works
 
