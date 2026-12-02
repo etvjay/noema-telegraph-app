@@ -1,0 +1,31 @@
+{
+  "kind": "auto-routed ask",
+  "answer": {
+    "name": "Circle Internet Financial",
+    "matched": false,
+    "matches": null,
+    "lists": [
+      "OFAC SDN",
+      "OFAC Consolidated",
+      "UN Security Council"
+    ],
+    "match_score": 0
+  },
+  "status": "answered",
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "miner": "PREFLIGHT Infrastructure Signals (id 20260828)",
+  "costUsd": 0.01,
+  "receipt": "0xdf585a5bb078caa85a17e9a77ef3712f7ae7b2103a59b1e771baad159d630ae1",
+  "resultShape": "intent",
+  "fieldStatus": {
+    "name": "ok",
+    "matched": "ok",
+    "matches": "missing",
+    "lists": "ok",
+    "match_score": "ok"
+  },
+  "warnings": [
+    "Sources returned conflicting information for: lists ([OFAC SDN OFAC Consolidated UN Security Council], [OFAC SDN (2026-11-23) US Consolidated Screening List (2026-11-30) UK Sanctions List (2026-11-26) EU Financial Sanctions (2026-11-27) UN Security Council Consolidated List (2026-11-29)], [OFAC SDN])",
+    "The response does not include: Matching sanctions-list entries"
+  ]
+}
