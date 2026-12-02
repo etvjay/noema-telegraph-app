@@ -36,18 +36,24 @@ asset (contract + chain)
         (identity / representation / rights-obligations / evidence-time),
         completeness (honest incompleteness, never a silent gap)
         → out/object-<ASSET>.json + .md  ← the primary deliverable
+  → [Capsule] sealCapsule() → the sealed record around the object:
+        object + full evaluation + policy snapshot + predecessor link
+        + miner/registration identity, with its own canonical capsule
+        root → out/capsule-<ASSET>.json + .md; `npm run verify`
+        replays it offline in a second session (see CAPSULE.md)
   → [Memo, one consumer] resolution + evaluator score + live Telegraph
         intelligence (SAMPLE checks / unpaid 402 probes / paid Anjoman
         receipts) → ALLOW / BLOCK / REVIEW + reason bits + memo hash
 ```
 
 - **Miner (reused):** `../noema-telegraph-miner-evaluator/miner/` —
-  `resolve()` against a labelled 3-asset registry (USDC Base Sepolia,
-  OUSG + USDY Ethereum; snapshots observed 2026-12-01, not live values).
+  `resolve()` against a labelled 5-asset registry (USDC Base Sepolia,
+  OUSG + USDY + NVDAON + NVDAX Ethereum; snapshots observed 2026-12-01/02, not live values).
   Serves `TOKEN_HOLDER_COUNT_GENERAL` and
   `TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL`; sanctions/reserve/audit fail
-  closed. Miner id 91007, slug `noema-economic-object`, NOT registered
-  on-chain.
+  closed. Miner id 91007, slug `noema-economic-object`, registered
+  on-chain as 6319 on Sepolia and **active** (both intents approved,
+  2026-12-02).
 - **Evaluator (reused):** `../noema-telegraph-miner-evaluator/evaluator/`
   — `scoreAnswer()`, 14 checks (E1–E15), rubric 0–100, overall
   VERIFIED / CONDITIONALLY_VERIFIED / UNVERIFIED / FAILED. Reference
@@ -113,14 +119,14 @@ node dist/noema-telegraph-app/src/cli.js dry-run --miner-url http://127.0.0.1:80
 ## Current results (verified 2026-12-01, object reframed 2026-12-02)
 
 - `npm run object` (USDC): emits the Economic Object, object root
-  `0xfc470932072c5302836f6032dd76715355e2c75d2b1fa90b59a9366c858cbf78`,
+  `0x6867d0b674309967553fca25f17b13b9335ec822828a75e5872928d85895a357`,
   evidence root
-  `0x274858a49ae00438b2ce169a5530c32e95f0a0aecf41f83977284ac6dcd33269`,
+  `0x9f4f8914c4f55dad0ef0847fb264b358dcdb15c7559326a4444199cc7d01d53f`,
   status RESOLVED, evaluator 100/VERIFIED/ALLOW — and
-  `completeness.complete === false`, honestly: the rights-obligations
-  dimension has no claims. The redemption right exists with no claim
-  (terms not evaluated in this build), so the object says the redemption
-  claim is absent rather than presenting it as SOURCED or VERIFIED.
+  `completeness.complete === true`: the rights-obligations dimension
+  now carries SOURCED redemption, backing and eligibility claims from
+  Circle's own transparency page and blog (no dated attestation report
+  was bundled, so the claims stay SOURCED, never VERIFIED).
   Every representation fact carries `observed_at` and a `snapshot`
   label (labelled 2026-12-01 snapshots, not live reads). Written to
   `out/object-USDC.json` / `.md`.
@@ -129,14 +135,14 @@ node dist/noema-telegraph-app/src/cli.js dry-run --miner-url http://127.0.0.1:80
   (E2), bad resolution (VERIFIED without evidence), Case C STALE NAV,
   live-evidence folding, sanctions-match BLOCK, samples-never-ALLOW,
   evaluator corpus control (100/VERIFIED), Economic Object emission
-  (all four dimensions, honest incompleteness, snapshot-labelled
+  (all four dimensions complete, snapshot-labelled
   representation facts).
 - `npm run dry-run` (USDC): evaluator **100/100, VERIFIED, decision
   ALLOW** — the miner E7 lineage defect is fixed (see below). Memo
   **REVIEW** (= CONDITIONAL, $0.00): dry-run Telegraph checks are
   SAMPLEs, and samples can never ALLOW — an ALLOW memo needs
   live-evidence mode with passing live-paid checks. Memo hash
-  `0xe89a398b94564a0d4a60bcde3f6e6bdf485f38dd0c0d2e202daa936f0d31dee1`
+  `0xb0a7c2829d4b910ba63df67e03c66d37793928cc0ee4b446f62c2e2d888b7615`
   (reproducible across runs), written to
   `out/memo-USDC-dry-run.json` / `.md`.
 - `npm run live` (USDC): all 3 intents probe-402 at **$0.01/ask**,
@@ -183,9 +189,9 @@ snapshot id, `snap:<evidence-id>`, each claim's `sourceRefs` name
 exactly the snapshot for its evidence, and the source name is preserved
 in `metadata.source_name`. No evaluator change, no object rewriting, no
 hashing change — roots re-derived honestly (USDC object root
-`0xfc470932072c5302836f6032dd76715355e2c75d2b1fa90b59a9366c858cbf78`,
+`0x6867d0b674309967553fca25f17b13b9335ec822828a75e5872928d85895a357`,
 evidence root
-`0x274858a49ae00438b2ce169a5530c32e95f0a0aecf41f83977284ac6dcd33269`).
+`0x9f4f8914c4f55dad0ef0847fb264b358dcdb15c7559326a4444199cc7d01d53f`).
 The USDC resolution now scores **100/VERIFIED/ALLOW**; the dry-run memo
 is REVIEW only because its Telegraph checks are SAMPLEs (see "Memo
 rules" — samples can never ALLOW). The live-evidence memo is still

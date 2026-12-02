@@ -274,32 +274,35 @@ test("Anjoman file mapping: sanctions match is a BLOCK, not a pass", () => {
   assert.equal(memoFor(resolution, checks, "live-evidence").verdict, "BLOCK");
 });
 
-test("emits the Economic Object with all dimensions and honest incompleteness", () => {
+test("emits the Economic Object with all dimensions complete (USDC rights sourced)", () => {
   const registry = loadMinerRegistry(findFixturesPath());
   const resolution = resolveInProcess(registry, USDC);
   const emitted = emitEconomicObject(resolution);
   assert.equal(
     emitted.object_root,
-    "0xfc470932072c5302836f6032dd76715355e2c75d2b1fa90b59a9366c858cbf78",
+    "0x6867d0b674309967553fca25f17b13b9335ec822828a75e5872928d85895a357",
   );
   assert.deepEqual(
     emitted.dimensions.map((d) => d.name),
     ["identity", "representation", "rights-obligations", "evidence-time"],
   );
-  assert.equal(emitted.completeness.complete, false);
-  // Honest incompleteness: the USDC object carries NO redemption claim.
-  // The redemption right exists (right:asset:usdc:base-sepolia:redemption)
-  // with claimRefs: [] and terms.evaluated: false — "Redemption terms NOT
-  // evaluated in this build". The plan (§1.3) described this as a
-  // SOURCED-not-VERIFIED redemption claim; the fixture has no such claim
-  // at all, so completeness records it as absent, not as SOURCED. The
-  // object status is likewise RESOLVED (deriveStatus: no UNKNOWN/INFERRED
-  // claim), not PARTIALLY_RESOLVED as §1.3 stated.
+  // USDC rights are now SOURCED from Circle's own docs (redemption,
+  // backing, eligibility), so the object is complete — no missing
+  // dimension, no claim without state or evidence ref. The claims stay
+  // SOURCED, never VERIFIED: no dated attestation report was bundled,
+  // so the object status is RESOLVED (deriveStatus: no UNKNOWN/INFERRED
+  // claim), not PARTIALLY_RESOLVED.
+  assert.equal(emitted.completeness.complete, true);
+  assert.deepEqual(emitted.completeness.missing, []);
+  for (const property of ["redemption", "backing", "restriction"]) {
+    const rightsDim = emitted.dimensions.find((d) => d.name === "rights-obligations");
+    assert.ok(rightsDim, "rights-obligations dimension present");
+    const cl = rightsDim.claims.find((c) => c.property === property);
+    assert.ok(cl, `missing ${property} claim in rights-obligations`);
+    assert.equal(cl.state, "SOURCED", `${property} claim must be SOURCED`);
+    assert.ok(cl.evidence_refs.length > 0, `${property} claim needs an evidence ref`);
+  }
   assert.equal(emitted.object_status, "RESOLVED");
-  assert.ok(
-    emitted.completeness.missing.some((m) => m.includes("redemption")),
-    `missing should name the redemption claim, got: ${JSON.stringify(emitted.completeness.missing)}`,
-  );
   // Review-focus pin (failure mode 2 — a stale snapshot presented as
   // current): every representation fact carries observed_at and a
   // snapshot/live label.

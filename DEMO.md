@@ -22,8 +22,8 @@ receipts.
    Ankura, but the product page was not retrievable from our
    environment, so the object says so instead of claiming it." One
    line on the second object: the same command for USDC gives a
-   RESOLVED object (`out/object-USDC.json`, root `0xfc470932…`),
-   complete except its rights are unclaimed — it says that too.
+   RESOLVED object (`out/object-USDC.json`, root `0x6867d0b6…`),
+   complete — its rights are SOURCED from Circle's docs.
 2. (1:30) The impostor. "Three things are called NVDA. Only two are
    real." Show the finding: asking the live miner for the bare symbol
    "NVDA" returns an unrelated token (`0x62Ec03…`, supply
@@ -50,8 +50,8 @@ receipts.
    drops, memo BLOCKs. "Tampered evidence never silently passes."
 4. (3:30) The memo appears last, for 30 seconds. Run
    `npm run dry-run` for USDC on Base Sepolia: evaluator 100/100,
-   VERIFIED, decision ALLOW — object root `0xfc470932…`, evidence
-   root `0x274858…`, memo hash `0xe89a398b…`, written to
+   VERIFIED, decision ALLOW — object root `0x6867d0b6…`, evidence
+   root `0x9f4f8914…`, memo hash `0xb0a7c282…`, written to
    `out/memo-USDC-dry-run.json`. "And the memo verdict is still
    REVIEW — by design. The dry-run checks are labelled SAMPLEs, and
    the desk caps any sample-only memo at REVIEW. A sample can never

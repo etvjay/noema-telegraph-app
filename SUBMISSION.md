@@ -59,17 +59,18 @@ No key is needed for any of these. The app reads no credential.
 
 ## Evidence (real, labelled honestly)
 
-- **Miner + evaluator (reused, tested 2026-12-02):** miner 61/61
+- **Miner + evaluator (reused, tested 2026-12-02):** miner 66/66
   tests, evaluator 38/38, self-score 15/15. The miner IS registered
-  on-chain (registration 6319, Sepolia Diamond); activation is
-  pending devnode grading (fourth fix submitted 2026-12-02, watch
-  until 12:00 WAT). See `~/workspace/noema-telegraph-miner-evaluator/`.
+  on-chain (registration 6319, Sepolia Diamond) and ACTIVE (re-graded
+  PASS after the Task 5 registry update, 2026-12-02). See
+  `~/workspace/noema-telegraph-miner-evaluator/`.
 - **App tests:** 13/13 pass (`npm test`).
 - **Economic Objects emitted:** `out/object-USDC.json` — USDC,
   status RESOLVED, object root
-  `0xfc470932072c5302836f6032dd76715355e2c75d2b1fa90b59a9366c858cbf78`,
-  evaluator 100/100 VERIFIED, decision ALLOW, complete except its
-  rights are unclaimed (it says so);
+  `0x6867d0b674309967553fca25f17b13b9335ec822828a75e5872928d85895a357`,
+  evaluator 100/100 VERIFIED, decision ALLOW, complete — its
+  rights-obligations dimension is SOURCED from Circle's transparency
+  page and blog;
   `out/object-NVDAON.json` — NVDAON (Ondo tokenized NVIDIA), status
   PARTIALLY_RESOLVED, object root
   `0xaef5366774b51613f5d3315d7421dc1d2e0b8ff21a1c71b2f852653bdce17ad5`,
@@ -85,11 +86,11 @@ No key is needed for any of these. The app reads no credential.
   alone.
 - **Dry-run memo:** `out/memo-USDC-dry-run.json` — verdict **REVIEW**
   (= Noema CONDITIONAL), $0.00, memo hash
-  `0xe89a398b94564a0d4a60bcde3f6e6bdf485f38dd0c0d2e202daa936f0d31dee1`,
+  `0xb0a7c2829d4b910ba63df67e03c66d37793928cc0ee4b446f62c2e2d888b7615`,
   object root
-  `0xfc470932072c5302836f6032dd76715355e2c75d2b1fa90b59a9366c858cbf78`,
+  `0x6867d0b674309967553fca25f17b13b9335ec822828a75e5872928d85895a357`,
   evidence root
-  `0x274858a49ae00438b2ce169a5530c32e95f0a0aecf41f83977284ac6dcd33269`.
+  `0x9f4f8914c4f55dad0ef0847fb264b358dcdb15c7559326a4444199cc7d01d53f`.
   The evaluator scores the miner's USDC resolution **100/100,
   VERIFIED, decision ALLOW** — and the memo is still REVIEW, by
   design: dry-run checks are labelled SAMPLEs, and `memo.ts` caps
@@ -136,7 +137,7 @@ No key is needed for any of these. The app reads no credential.
   single snapshot. The app did not rewrite the miner's object to fake
   a pass; it reported 90 and BLOCKed. The fix is in the miner
   (per-evidence snapshot ids, `snap:<evidence-id>`, re-derived roots:
-  USDC object `0xfc470932…`, OUSG `0x59011a0c…`, USDY `0x76cedbce…`),
+  USDC object `0x6867d0b6…`, OUSG `0x59011a0c…`, USDY `0x76cedbce…`),
   committed in `~/workspace/noema-telegraph-miner-evaluator/`. After
   the fix the same resolution scores **100/100, VERIFIED** through the
   same evaluator code, and the dry-run memo's evaluator section is
